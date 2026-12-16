@@ -1,5 +1,5 @@
 # data and derived arrays (licensed market data, never committed)
-data/
+/data/
 mwm/data/processed/
 mwm/data/r_t_sequences/
 mwm/data/rl_cache/
