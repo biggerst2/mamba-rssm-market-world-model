@@ -1,0 +1,139 @@
+# MWM v2.1 — Decision Model Configuration
+# Component 5: legacy LightGBM path plus neural utility-head migration path
+#
+# CRITICAL: Thresholds are declared ex ante and NEVER optimized against PnL.
+# This config defines the model structure; threshold values come from
+# scripts/declare_thresholds.py.
+
+decision:
+  features:
+    h_dim: 256
+    h_projection_dim: 64
+    z_categories: 32
+    z_classes: 32
+    z_top_k: 2
+    n_pca_components: 12
+    n_clusters: 10
+    n_persistence_windows: 3
+    n_probes: 6
+    context_dim: 0
+    total_expected_dim: 162
+
+  labels:
+    triple_barrier:
+      profit_target_ticks: 4
+      stop_loss_ticks: 3
+      max_hold_seconds: 300
+    tradability:
+      min_mfe_ticks: 2.0
+    tick_size: 0.25
+    spread_ticks: 0.5
+    fee_ticks: 0.1
+
+  model:
+    direction:
+      objective: binary
+      metric: auc
+      num_leaves: 31
+      learning_rate: 0.05
+      n_estimators: 500
+      min_child_samples: 50
+      subsample: 0.8
+      colsample_bytree: 0.8
+      reg_alpha: 0.1
+      reg_lambda: 1.0
+      early_stopping_rounds: 50
+
+    magnitude:
+      objective: regression
+      metric: rmse
+      num_leaves: 31
+      learning_rate: 0.05
+      n_estimators: 500
+      min_child_samples: 50
+      subsample: 0.8
+      colsample_bytree: 0.8
+      reg_alpha: 0.1
+      reg_lambda: 1.0
+      early_stopping_rounds: 50
+
+    confidence:
+      objective: regression
+      metric: rmse
+      num_leaves: 31
+      learning_rate: 0.05
+      n_estimators: 300
+      min_child_samples: 50
+      subsample: 0.8
+      colsample_bytree: 0.8
+      reg_alpha: 0.1
+      reg_lambda: 1.0
+      early_stopping_rounds: 50
+
+    tradability:
+      objective: binary
+      metric: auc
+      num_leaves: 31
+      learning_rate: 0.05
+      n_estimators: 300
+      min_child_samples: 50
+      subsample: 0.8
+      colsample_bytree: 0.8
+      reg_alpha: 0.1
+      reg_lambda: 1.0
+      early_stopping_rounds: 50
+
+    abstention:
+      objective: binary
+      metric: auc
+      num_leaves: 31
+      learning_rate: 0.05
+      n_estimators: 300
+      min_child_samples: 50
+      subsample: 0.8
+      colsample_bytree: 0.8
+      reg_alpha: 0.1
+      reg_lambda: 1.0
+      early_stopping_rounds: 50
+
+  neural_model:
+    hidden_dims: [192, 96]
+    dropout: 0.10
+    activation: gelu
+    thresholds:
+      confidence: 0.55
+      tradability: 0.55
+      utility_ticks: 0.0
+    training:
+      batch_size: 512
+      max_epochs: 40
+      learning_rate: 0.001
+      weight_decay: 0.0001
+      patience: 8
+      device: cpu
+
+  validation:
+    cpcv:
+      n_groups: 5
+      k_test: 2
+      embargo_minutes: 60
+      purge_multiplier: 2
+    bhy:
+      t_threshold: 3.18
+    pbo:
+      n_sub_periods: 16
+      max_pbo: 0.25
+    dsr:
+      risk_free_rate: 0.0
+
+  thresholds:
+    surprise_percentiles: [50, 75, 90, 95]
+    tradability_percentile: 60
+    confidence_percentile: 50
+    novelty_percentile: 95
+    readability_percentile: 75
+    falsification_z: 2.0
+
+  paths:
+    model_dir: checkpoints/decision
+    threshold_dir: artifacts/thresholds

@@ -1,0 +1,15 @@
+# Core
+torch>=2.1
+numpy
+pyyaml
+scipy
+scikit-learn
+einops
+# Mamba backbone of the v8 world model (CUDA required)
+mamba-ssm
+# Legacy LightGBM decision backend
+lightgbm
+# Optional experiment tracking
+wandb
+# Tests
+pytest

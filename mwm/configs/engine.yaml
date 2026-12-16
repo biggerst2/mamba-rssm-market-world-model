@@ -1,0 +1,53 @@
+# MWM v2.1 — Divergence Engine Configuration
+# Phase 2: Mechanical divergence engine with 0 trainable parameters
+
+engine:
+  # --- Representation ---
+  repr_dim: 128              # must match perception model output
+
+  # --- Channel A: Native divergence ---
+  pca:
+    n_components: 12
+    min_variance_explained: 0.90
+
+  clustering:
+    n_clusters: 10
+    algorithm: kmeans
+    temperature: 1.0         # soft cluster assignment temperature
+
+  novelty:
+    method: mahalanobis
+    cov_reg: 1.0e-6          # regularization for covariance inversion
+
+  # --- Channel B: Interpretable probes ---
+  probes:
+    spread:
+      output_dim: 1
+    depth:
+      output_dim: 10         # top 5 levels x 2 sides
+    flow:
+      output_dim: 1
+    volatility:
+      output_dim: 1
+    imbalance:
+      output_dim: 1
+    cancel_rate:
+      output_dim: 1
+
+  # --- Signal computation ---
+  signals:
+    persistence_windows_s: [10, 30, 60]
+    cadence_s: 0.5           # 500ms aggregation cadence
+    history_buffer_size: 3600  # 1 hour at 1s (buffer can exceed)
+
+  # --- Numerical stability ---
+  std_eps: 1.0e-8
+
+  # --- Paths ---
+  artifacts_dir: mwm/artifacts/engine
+  surprise_decomposition_file: surprise_decomposition.npz
+  probe_weights_file: probe_weights.npz
+  probe_log_file: probe_divergence.jsonl
+
+  # --- Random seed ---
+  seed: 42

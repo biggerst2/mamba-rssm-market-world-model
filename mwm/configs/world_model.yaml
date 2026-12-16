@@ -1,0 +1,85 @@
+# MWM v2.1 — World Model Configuration
+# Phase 1b: Mamba-RSSM world model operating on frozen perception r_t sequences
+
+model:
+  # --- State dimensions ---
+  h_dim: 256              # deterministic recurrent state (Mamba hidden)
+  z_categories: 32        # number of categorical latent variables
+  z_classes: 32           # classes per categorical variable
+  r_dim: 128              # perception representation dim (frozen, from Phase 1a)
+  c_dim: 0                # context dim (0 for v1, interface ready for future)
+
+  # --- Mamba backbone for deterministic path ---
+  n_mamba_layers: 4
+  d_state: 32
+  d_conv: 4
+  expand_factor: 2
+  dropout: 0.1
+
+  # --- Prior / posterior networks ---
+  prior_hidden: 256
+  posterior_hidden: 256
+
+  # --- Representation predictor ---
+  predictor_hidden: 256
+
+  # --- Categorical latent settings ---
+  unimix_ratio: 0.01     # 1% uniform mixing for exploration (DreamerV3)
+
+  # --- Symlog transforms ---
+  use_symlog: true
+
+training:
+  seed: 42
+  batch_size: 64
+  seq_len: 64             # number of r_t steps per training sequence
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  warmup_fraction: 0.1
+  max_epochs: 100
+  patience: 15
+  grad_clip: 1.0
+  fp16: true
+
+  # --- Loss weights ---
+  loss_weights:
+    reconstruction: 1.0
+    kl: 1.0               # increased from 0.5 — prior was not getting enough gradient signal
+    auxiliary: 0.1
+
+  # --- KL settings (DreamerV3 formulation) ---
+  free_nats: 0.1          # lowered from 1.0 — was masking KL gradient (all 32 categories at floor)
+  kl_balance: 0.8         # weight on KL(sg(posterior) || prior) term
+                           # remaining (1 - kl_balance) on KL(posterior || sg(prior))
+
+  # --- Scheduled sampling (train-test mismatch fix) ---
+  scheduled_sampling_max: 0.5      # max probability of replacing r_t with model prediction
+  scheduled_sampling_warmup_epochs: 0  # start scheduled sampling from epoch 0
+
+  # --- Gumbel-Softmax annealing ---
+  gumbel_tau: 1.0
+  gumbel_tau_min: 0.1
+  gumbel_anneal_steps: 50000
+
+  # --- Cadences to evaluate ---
+  cadences_ms: [250, 500, 1000]
+
+  # --- Paths ---
+  checkpoint_dir: mwm/checkpoints/world_model
+  log_dir: mwm/logs/world_model
+
+  # --- wandb ---
+  wandb_project: mwm-world-model
+  wandb_entity: null
+
+  # --- Rollout validation ---
+  rollout_steps: 40       # 10 seconds at 250ms cadence = 40 steps
+  rollout_eval_every: 5   # evaluate rollouts every N epochs
+  n_rollout_samples: 100  # number of rollout trajectories to generate
+  require_rollout_gate: true
+
+data:
+  # Path to frozen perception r_t sequences
+  r_sequences_dir: mwm/data/r_sequences
+  num_workers: 4
+  pin_memory: true

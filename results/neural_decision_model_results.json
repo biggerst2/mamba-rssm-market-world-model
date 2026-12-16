@@ -1,0 +1,26 @@
+{
+  "direction_accuracy": 0.5210726478143383,
+  "magnitude_mae_ticks": 5.34669816463391,
+  "utility_mae_ticks": 5.346945371428215,
+  "trade_rate": 0.0,
+  "predicted_tradability_rate": 0.9999666396076818,
+  "fit_info": {
+    "best_epoch": 4,
+    "best_val_loss": 7.630126953125,
+    "epochs_trained": 13,
+    "batch_size": 512,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001
+  },
+  "parameter_counts": {
+    "trunk": 174108,
+    "direction": 97,
+    "magnitude": 97,
+    "tradability": 97,
+    "utility": 97,
+    "total": 174496
+  },
+  "cost_ticks": 0.6,
+  "horizon_seconds": 10,
+  "elapsed_seconds": 286.5439760684967
+}

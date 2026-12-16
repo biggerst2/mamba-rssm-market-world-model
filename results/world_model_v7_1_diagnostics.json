@@ -1,0 +1,24 @@
+{
+  "std_ratio": {
+    "std_ratio_h1": 0.0018241658167693707,
+    "std_ratio_h10": 0.0017951611192345627,
+    "std_ratio_h30": 0.0021460446775060124
+  },
+  "ht_participation_ratio": 1.0841865816268412,
+  "zt_contribution_d8": 0.0,
+  "probe_std_ratio": {
+    "note": "probe_weights_pca64.npz not found"
+  },
+  "horizon_corr_128d": {
+    "horizon_1_mean_dim_corr": -0.16640657022949049,
+    "horizon_1_mse_128d": 0.07729391008615494,
+    "horizon_5_mean_dim_corr": -0.22133644532495153,
+    "horizon_5_mse_128d": 0.07995017617940903,
+    "horizon_10_mean_dim_corr": -0.15963893356193481,
+    "horizon_10_mse_128d": 0.09500642865896225,
+    "horizon_20_mean_dim_corr": -0.14996173165082227,
+    "horizon_20_mse_128d": 0.06763353198766708,
+    "horizon_30_mean_dim_corr": -0.0684869234703544,
+    "horizon_30_mse_128d": 0.07890208810567856
+  }
+}

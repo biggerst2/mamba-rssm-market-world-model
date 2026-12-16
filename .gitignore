@@ -1,0 +1,34 @@
+# data and derived arrays (licensed market data, never committed)
+data/
+mwm/data/processed/
+mwm/data/r_t_sequences/
+mwm/data/rl_cache/
+mwm/data/features/
+*.dbn
+*.zst
+*.parquet
+*.npz
+*.npy
+*.csv
+# checkpoints and artifacts
+checkpoints/
+mwm/checkpoints/
+mwm/artifacts/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.pkl
+*.joblib
+# logs written by training runs
+mwm/logs/
+results/rl_cycle1/
+wandb/
+# python and environment
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*

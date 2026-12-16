@@ -1,0 +1,9 @@
+{
+  "n_surprise_vectors": 67569,
+  "surprise_mean_norm": 5.0914154052734375,
+  "pca_n_components": 12,
+  "pca_variance_explained": 0.8089973330497742,
+  "n_clusters": 10,
+  "channel_a_dim": 24,
+  "pred_std_mean": 1.0
+}

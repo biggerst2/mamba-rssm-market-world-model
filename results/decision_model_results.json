@@ -1,0 +1,15 @@
+{
+  "direction_auc_val": 0.5142780816368804,
+  "direction_auc_test": 0.5177970161508166,
+  "direction_acc_test": 0.5217648759549413,
+  "magnitude_mae_test": 5.570511259338167,
+  "ic_val": 0.010072347181392924,
+  "ic_test": 0.012032480926838942,
+  "feature_group_importance": {
+    "h_t": 20274.694678530097,
+    "z_probs": 6301.252335369587,
+    "channel_a": 3371.733642101288,
+    "channel_b": 39.94092082977295
+  },
+  "horizon_s": 10
+}
